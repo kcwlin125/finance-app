@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance Key Dates — Goodman Japan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B2A;--navy2:#162236;--navy3:#1E2F45;
+  --gold:#C9A84C;--text:#E8EDF4;--text2:#A8B8CC;--text3:#6A8099;
+  --border:#2A3F5A;--border2:#3A5270;
+  --green:#2ECC71;--red:#E74C3C;--amber:#F39C12;--blue:#3498DB;--purple:#9B59B6;
+  --cat1:#4CAF50;--cat2:#3498DB;--cat3:#2ECC71;--cat4:#9B59B6;--cat5:#E74C3C;--cat6:#FF9800;
+  --r:8px;--r2:12px;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--navy);color:var(--text);min-height:100vh;font-size:14px}
+h2{font-size:18px;font-weight:500}h3{font-size:16px;font-weight:500}
+/* LOGIN */
+#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:32px;padding:24px}
+.lmark{width:72px;height:72px;border-radius:14px;margin:0 auto 12px;overflow:hidden;background:#3DB84C;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff}
+.login-box{background:var(--navy2);border:0.5px solid var(--border);border-radius:var(--r2);padding:28px;width:100%;max-width:380px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;letter-spacing:0.5px}
+.field input,.field select,.field textarea{width:100%;background:var(--navy3);border:0.5px solid var(--border);border-radius:var(--r);padding:10px 12px;color:var(--text);font-size:14px;outline:none;font-family:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field select option{background:var(--navy2)}
+.field textarea{resize:vertical;min-height:80px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:var(--r);border:none;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{opacity:0.9}
+.btn-outline{background:transparent;border:0.5px solid var(--border2);color:var(--text2)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-danger{background:rgba(231,76,60,0.15);border:0.5px solid rgba(231,76,60,0.3);color:var(--red)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-full{width:100%;justify-content:center}
+.err{color:var(--red);font-size:12px;margin-top:8px}
+/* APP */
+#app{display:none;flex-direction:column;min-height:100vh}
+.topbar{background:var(--navy2);border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;position:sticky;top:0;z-index:100}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.logo-sm{width:36px;height:36px;border-radius:8px;overflow:hidden;background:#3DB84C;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:14px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.user-pill{display:flex;align-items:center;gap:8px;background:var(--navy3);border:0.5px solid var(--border);border-radius:20px;padding:5px 12px 5px 8px}
+.user-avatar{width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.notif-btn{position:relative;background:none;border:none;cursor:pointer;color:var(--text2);font-size:20px;display:flex;align-items:center;padding:4px}
+.notif-badge{position:absolute;top:0px;right:0px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--navy2)}
+.main{display:flex;flex:1}
+.sidebar{width:220px;background:var(--navy2);border-right:0.5px solid var(--border);padding:16px 0;flex-shrink:0;display:flex;flex-direction:column}
+.nav-section{padding:0 12px;margin-bottom:8px}
+.nav-label{font-size:10px;font-weight:500;color:var(--text3);letter-spacing:1px;text-transform:uppercase;padding:0 8px;margin-bottom:6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r);cursor:pointer;color:var(--text2);font-size:13px;border:none;background:none;width:100%;text-align:left;font-family:inherit}
+.nav-item:hover{background:var(--navy3);color:var(--text)}
+.nav-item.active{background:rgba(201,168,76,0.12);color:var(--gold);border:0.5px solid rgba(201,168,76,0.2)}
+.cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.nav-count{margin-left:auto;background:var(--navy3);border-radius:10px;padding:1px 7px;font-size:11px;color:var(--text3)}
+.content{flex:1;padding:24px;overflow-y:auto;max-height:calc(100vh - 56px)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px}
+.stat-card{background:var(--navy2);border:0.5px solid var(--border);border-radius:var(--r2);padding:16px}
+.stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.stat-num{font-size:24px;font-weight:500}
+.upcoming-list{display:flex;flex-direction:column;gap:8px}
+.entry-card{background:var(--navy2);border:0.5px solid var(--border);border-radius:var(--r2);padding:14px 16px;cursor:pointer}
+.entry-card:hover{border-color:var(--border2)}
+.entry-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.entry-card-title{font-size:14px;font-weight:500}
+.entry-card-meta{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.cat-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.date-tag{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:4px}
+.urgency-tag{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}
+.urg-overdue{background:rgba(231,76,60,0.15);color:var(--red);border:0.5px solid rgba(231,76,60,0.3)}
+.urg-soon{background:rgba(243,156,18,0.15);color:var(--amber);border:0.5px solid rgba(243,156,18,0.3)}
+.entry-card-comment{font-size:12px;color:var(--text2);margin-top:8px;line-height:1.5}
+.filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filter-bar input,.filter-bar select{background:var(--navy2);border:0.5px solid var(--border);border-radius:var(--r);padding:8px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none}
+.filter-bar select option{background:var(--navy2)}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:500;padding:20px}
+.modal{background:var(--navy2);border:0.5px solid var(--border2);border-radius:var(--r2);width:100%;max-width:660px;max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:0.5px solid var(--border)}
+.modal-body{padding:24px}
+.modal-footer{padding:16px 24px;border-top:0.5px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+.close-btn{background:none;border:none;cursor:pointer;color:var(--text2);font-size:20px;display:flex;align-items:center}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notif-panel{position:fixed;top:56px;right:0;width:340px;background:var(--navy2);border-left:0.5px solid var(--border);border-bottom:0.5px solid var(--border);border-radius:0 0 0 var(--r2);z-index:400;max-height:70vh;overflow-y:auto}
+.notif-panel-header{padding:16px 20px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.notif-item{padding:12px 20px;border-bottom:0.5px solid var(--border);display:flex;gap:12px;align-items:flex-start}
+.notif-unread{background:rgba(201,168,76,0.06)}
+.ai-label{background:rgba(52,152,219,0.15);color:var(--blue);border:0.5px solid rgba(52,152,219,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:500}
+.tabs{display:flex;border-bottom:0.5px solid var(--border);margin-bottom:20px}
+.tab{padding:10px 16px;font-size:13px;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.upload-zone{border:1.5px dashed var(--border2);border-radius:var(--r2);padding:28px 20px;text-align:center;cursor:pointer;margin-bottom:12px}
+.upload-zone:hover,.upload-zone.drag-over{border-color:var(--gold);background:rgba(201,168,76,0.04)}
+.file-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(52,152,219,0.1);border:0.5px solid rgba(52,152,219,0.3);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--blue)}
+.prog-bar-wrap{background:var(--navy3);border-radius:4px;height:4px;margin-top:8px}
+.prog-bar-fill{height:100%;background:var(--gold);border-radius:4px;transition:width 0.3s}
+.import-item{background:var(--navy3);border:0.5px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px}
+.import-check{margin-top:3px;flex-shrink:0;width:15px;height:15px;cursor:pointer;accent-color:var(--gold)}
+.import-info strong{font-size:13px;font-weight:500;display:block;margin-bottom:2px}
+.import-info span{font-size:12px;color:var(--text2)}
+.detail-field{margin-bottom:12px}
+.detail-field label{font-size:11px;color:var(--text3);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px;display:block}
+.detail-field p{font-size:14px;line-height:1.5}
+.step-box{background:rgba(201,168,76,0.06);border:0.5px solid rgba(201,168,76,0.25);border-radius:var(--r2);padding:16px;margin-bottom:16px}
+.step-box p{font-size:13px;color:var(--text2);line-height:1.6}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;flex-shrink:0;margin-right:6px;vertical-align:middle}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(201,168,76,0.3);border-top-color:var(--gold);border-radius:50%;animation:spin 0.7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day-header{text-align:center;font-size:11px;color:var(--text3);padding:4px;font-weight:500}
+.cal-day{background:var(--navy2);border:0.5px solid var(--border);border-radius:var(--r);padding:6px 8px;min-height:64px;cursor:pointer}
+.cal-day:hover{border-color:var(--border2)}
+.cal-day.today{border-color:var(--gold)}
+.cal-day.other-month{opacity:0.4}
+.cal-day-num{font-size:11px;color:var(--text3);margin-bottom:4px}
+.cal-event{font-size:10px;border-radius:4px;padding:2px 5px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+/* API KEY SETTINGS */
+.api-key-banner{background:rgba(243,156,18,0.08);border:0.5px solid rgba(243,156,18,0.3);border-radius:var(--r);padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.api-key-banner p{font-size:13px;color:var(--amber);flex:1}
+.key-status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.key-set{background:var(--green)}
+.key-missing{background:var(--red)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div style="text-align:center">
+    <div class="lmark">G+</div>
+    <h2 style="margin-top:8px">Finance Key Dates</h2>
+    <p style="color:var(--text2);font-size:13px;margin-top:4px">Goodman Japan &middot; Team Calendar &amp; Event Tracker</p>
+  </div>
+  <div class="login-box">
+    <p style="font-size:12px;color:var(--text2);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px">Sign in</p>
+    <div class="field"><label>Name</label>
+      <select id="ln"><option value="">Select name...</option><option>CFO (Admin)</option><option>Finance Member 1</option><option>Finance Member 2</option><option>Finance Member 3</option><option>Finance Member 4</option></select>
+    </div>
+    <div class="field"><label>Password</label><input type="password" id="lpw" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div id="lerr" class="err"></div>
+    <button class="btn btn-gold btn-full" style="margin-top:8px" onclick="doLogin()">Sign In</button>
+    <p style="font-size:11px;color:var(--text3);margin-top:12px;text-align:center">Default password: finance2025</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="logo-sm">G+</div>
+      <span style="font-size:15px;font-weight:500">Finance Key Dates</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-outline btn-sm" onclick="openSettings()" title="API Key Settings" style="font-size:12px">&#9881; Settings</button>
+      <button class="notif-btn" onclick="toggleNotif()">&#128276;<span class="notif-badge" id="notif-badge" style="display:none"></span></button>
+      <div class="user-pill"><div class="user-avatar" id="uavatar">CF</div><span id="uname" style="font-size:13px;color:var(--text2)">CFO</span></div>
+      <button class="btn btn-outline btn-sm" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="sidebar">
+      <div class="nav-section">
+        <div class="nav-label">Views</div>
+        <button class="nav-item active" onclick="showView('dashboard',this)">&#9672; Dashboard</button>
+        <button class="nav-item" onclick="showView('all',this)">&#9776; All Events <span class="nav-count" id="cnt-all">0</span></button>
+        <button class="nav-item" onclick="showView('calendar',this)">&#128197; Calendar</button>
+        <button class="nav-item" onclick="showView('reminders',this)">&#9201; Reminders</button>
+      </div>
+      <div class="nav-section" style="margin-top:8px">
+        <div class="nav-label">Categories</div>
+        <button class="nav-item" onclick="showCat('Property',this)"><span class="cat-dot" style="background:var(--cat1)"></span>Property <span class="nav-count" id="cnt-re">0</span></button>
+        <button class="nav-item" onclick="showCat('Debt',this)"><span class="cat-dot" style="background:var(--cat2)"></span>Debt <span class="nav-count" id="cnt-fi">0</span></button>
+        <button class="nav-item" onclick="showCat('Equity',this)"><span class="cat-dot" style="background:var(--cat3)"></span>Equity <span class="nav-count" id="cnt-eq">0</span></button>
+        <button class="nav-item" onclick="showCat('Reporting',this)"><span class="cat-dot" style="background:var(--cat4)"></span>Reporting <span class="nav-count" id="cnt-rp">0</span></button>
+        <button class="nav-item" onclick="showCat('Accounting & Finance Operations',this)"><span class="cat-dot" style="background:var(--cat5)"></span>Acctg &amp; Fin Ops <span class="nav-count" id="cnt-op">0</span></button>
+        <button class="nav-item" onclick="showCat('Treasury & Funding',this)"><span class="cat-dot" style="background:var(--cat6)"></span>Treasury &amp; Funding <span class="nav-count" id="cnt-tr">0</span></button>
+      </div>
+      <div style="margin-top:auto;padding:12px"><button class="btn btn-gold btn-full" onclick="openAddModal()">+ Add Event</button></div>
+    </div>
+    <div class="content" id="main-content"></div>
+  </div>
+</div>
+
+<!-- NOTIF -->
+<div class="notif-panel" id="notif-panel" style="display:none">
+  <div class="notif-panel-header"><strong style="font-size:14px">Reminders &amp; Alerts</strong><button class="btn btn-outline btn-sm" onclick="markAllRead()">Mark all read</button></div>
+  <div id="notif-list"></div>
+</div>
+
+<!-- SETTINGS MODAL (API KEY) -->
+<div class="modal-overlay" id="settings-modal" style="display:none" onclick="if(event.target===this)closeSettings()">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-header"><h3>&#9881; Settings &mdash; AI Extraction API Key</h3><button class="close-btn" onclick="closeSettings()">&#10005;</button></div>
+    <div class="modal-body">
+      <div style="background:rgba(52,152,219,0.08);border:0.5px solid rgba(52,152,219,0.3);border-radius:var(--r2);padding:16px;margin-bottom:20px">
+        <p style="font-size:13px;color:var(--text2);line-height:1.6"><strong style="color:var(--blue)">What is this?</strong> The AI Date Extraction feature uses Claude AI to read your uploaded files and emails. To use it, you need a free Anthropic API key. The key is stored only in your browser — it is never sent anywhere except directly to Anthropic's servers when you run an extraction.</p>
+      </div>
+      <div style="background:var(--navy3);border-radius:var(--r2);padding:16px;margin-bottom:20px">
+        <p style="font-size:13px;font-weight:500;margin-bottom:12px">How to get your API key (5 minutes):</p>
+        <p style="font-size:12px;color:var(--text2);line-height:1.8">
+          <strong style="color:var(--gold)">1.</strong> Go to <strong>console.anthropic.com</strong><br>
+          <strong style="color:var(--gold)">2.</strong> Sign up for a free account (or log in if you have one)<br>
+          <strong style="color:var(--gold)">3.</strong> Click <strong>"API Keys"</strong> in the left sidebar<br>
+          <strong style="color:var(--gold)">4.</strong> Click <strong>"Create Key"</strong>, give it a name (e.g. "Finance App")<br>
+          <strong style="color:var(--gold)">5.</strong> Copy the key (starts with <code style="background:var(--navy);padding:1px 5px;border-radius:3px">sk-ant-</code>) and paste it below<br>
+          <strong style="color:var(--gold)">6.</strong> Add a credit card — charges are minimal, typically under US$2/month for team use
+        </p>
+      </div>
+      <div class="field">
+        <label>Your Anthropic API Key</label>
+        <input type="password" id="api-key-input" placeholder="sk-ant-api03-..." autocomplete="off">
+        <p style="font-size:11px;color:var(--text3);margin-top:6px">Stored locally in your browser only. Never shared.</p>
+      </div>
+      <div id="api-key-status" style="font-size:13px;margin-top:8px;min-height:20px"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="clearApiKey()">Clear Key</button>
+      <button class="btn btn-gold" onclick="saveApiKey()">Save API Key</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal-overlay" id="entry-modal" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h3 id="modal-title">Add Key Date</h3><button class="close-btn" onclick="closeModal()">&#10005;</button></div>
+    <div class="modal-body">
+      <div class="form-row" style="margin-bottom:12px">
+        <div class="field"><label>Category</label>
+          <select id="f-cat" onchange="updateSubtypes()"><option>Property</option><option>Debt</option><option>Equity</option><option>Reporting</option><option>Accounting & Finance Operations</option><option>Treasury & Funding</option></select>
+        </div>
+        <div class="field"><label>Event Type</label><select id="f-type"></select></div>
+      </div>
+      <div class="field"><label>Fund / Corporate Tag</label>
+        <select id="f-fund"><option value="">&#8212; None &#8212;</option><option>GJCP</option><option>GJDP</option><option>GJDCV</option><option>GJSP</option><option>Corporate</option><option>New Fund 1</option><option>New Fund 2</option><option>New Fund 3</option><option>Others</option></select>
+      </div>
+      <div class="field"><label>Title / Description</label><input type="text" id="f-title" placeholder="e.g. Osaka Warehouse — PSA execution"></div>
+      <div class="form-row" style="margin-bottom:12px">
+        <div class="field"><label>Key Date</label><input type="date" id="f-date"></div>
+        <div class="field"><label>End Date (optional)</label><input type="date" id="f-date2"></div>
+      </div>
+      <div class="form-row" style="margin-bottom:12px">
+        <div class="field"><label>Jurisdiction</label>
+          <select id="f-juris"><option>Japan</option><option>Australia</option><option>Hong Kong</option><option>Luxembourg</option><option>Multi-jurisdiction</option><option>Other</option></select>
+        </div>
+        <div class="field"><label>Counterparty / Entity</label><input type="text" id="f-party" placeholder="e.g. MUFG Bank"></div>
+      </div>
+      <div class="form-row" style="margin-bottom:12px">
+        <div class="field"><label>Amount / Value (optional)</label><input type="text" id="f-amount" placeholder="e.g. &yen;5.2bn"></div>
+        <div class="field"><label>Status</label><select id="f-status"><option>Upcoming</option><option>In Progress</option><option>Completed</option><option>At Risk</option></select></div>
+      </div>
+      <div class="field"><label>Assigned To</label>
+        <select id="f-assign" multiple style="height:80px"><option>CFO (Admin)</option><option>Finance Member 1</option><option>Finance Member 2</option><option>Finance Member 3</option><option>Finance Member 4</option></select>
+        <span style="font-size:11px;color:var(--text3)">Hold Ctrl/Cmd to select multiple</span>
+      </div>
+      <div class="field"><label>Brief Commentary</label><textarea id="f-comment" placeholder="Key notes, conditions, next steps..."></textarea></div>
+      <div class="field"><label>Reminder</label>
+        <select id="f-reminder"><option value="">No reminder</option><option value="1">1 day before</option><option value="3">3 days before</option><option value="7">1 week before</option><option value="14">2 weeks before</option><option value="30">1 month before</option></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="saveEntry()">Save Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detail-modal" style="display:none" onclick="if(event.target===this)closeDetail()">
+  <div class="modal" id="detail-modal-inner"></div>
+</div>
+
+<!-- AI EXTRACT MODAL -->
+<div class="modal-overlay" id="ai-modal" style="display:none" onclick="if(event.target===this)closeAI()">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:10px"><h3>AI Date Extraction</h3><span class="ai-label">Claude AI</span></div>
+      <button class="close-btn" onclick="closeAI()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div id="ai-no-key-warning" style="display:none;background:rgba(231,76,60,0.08);border:0.5px solid rgba(231,76,60,0.3);border-radius:var(--r);padding:12px 16px;margin-bottom:16px">
+        <p style="font-size:13px;color:var(--red)">&#9888; No API key set. Please go to <strong>Settings</strong> (top right) and enter your Anthropic API key before using AI extraction.</p>
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchAITab('file',this)">&#8679; Upload File</button>
+        <button class="tab" onclick="switchAITab('paste',this)">&#128203; Paste Claude Response</button>
+        <button class="tab" onclick="switchAITab('email',this)">&#9993; Paste Email / Text</button>
+      </div>
+
+      <!-- FILE TAB -->
+      <div id="ai-tab-file">
+        <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-input').click()" ondragover="dragOver(event)" ondragleave="dragLeave()" ondrop="dropFile(event)">
+          <input type="file" id="file-input" accept=".xlsx,.xls,.csv,.pdf,.txt" style="display:none" onchange="fileSelected(event)">
+          <div style="font-size:36px;color:var(--text3);margin-bottom:8px">&#9729;</div>
+          <p style="color:var(--text2)">Drop file here, or <span style="color:var(--gold)">browse</span></p>
+          <p style="font-size:11px;color:var(--text3);margin-top:4px">Excel (.xlsx/.xls), CSV, PDF, TXT</p>
+        </div>
+        <div id="file-preview" style="margin-bottom:6px"></div>
+        <div id="file-status" style="font-size:13px;color:var(--text2);min-height:18px"></div>
+        <div id="prog-wrap" style="display:none;margin-top:6px"><div class="prog-bar-wrap"><div class="prog-bar-fill" id="prog-fill" style="width:0%"></div></div><p id="prog-label" style="font-size:11px;color:var(--text3);margin-top:3px"></p></div>
+        <button id="extract-direct-btn" class="btn btn-gold btn-full" style="margin-top:14px;display:none" onclick="runDirectExtract()">
+          &#127775; Extract Key Dates with AI
+        </button>
+        <div style="margin-top:12px;padding:12px;background:var(--navy3);border-radius:var(--r);border:0.5px solid var(--border)">
+          <p style="font-size:12px;color:var(--text2);margin-bottom:6px">&#9432; Scanned PDF or file won't read? Paste text here instead:</p>
+          <textarea id="ai-fallback" style="width:100%;background:var(--navy2);border:0.5px solid var(--border);border-radius:var(--r);padding:10px;color:var(--text);font-size:13px;font-family:inherit;min-height:60px;outline:none;resize:vertical" placeholder="Paste file text here..."></textarea>
+          <button class="btn btn-gold btn-full" style="margin-top:8px" onclick="runDirectExtractText(document.getElementById('ai-fallback').value)">&#127775; Extract from Pasted Text</button>
+        </div>
+      </div>
+
+      <!-- PASTE RESPONSE TAB (fallback if no API key) -->
+      <div id="ai-tab-paste" style="display:none">
+        <div class="step-box">
+          <p><span class="step-num">1</span>Use this tab if you prefer to run extraction via the Claude.ai chat. Send your file text to Claude chat and copy the full response.</p>
+          <p style="margin-top:6px"><span class="step-num">2</span>Paste Claude's full response below and click <strong style="color:var(--gold)">Parse &amp; Import</strong>.</p>
+        </div>
+        <div class="field">
+          <label>Paste Claude's full response here</label>
+          <textarea id="paste-response" style="min-height:180px;font-size:12px;font-family:monospace" placeholder="Paste the full response from Claude — it should contain the JSON list of dates wrapped in markers..."></textarea>
+        </div>
+        <div id="paste-err" style="color:var(--red);font-size:12px;margin-bottom:8px;display:none"></div>
+        <button class="btn btn-gold btn-full" onclick="parseAndImport()">&#8594; Parse &amp; Import Dates</button>
+      </div>
+
+      <!-- EMAIL/TEXT TAB -->
+      <div id="ai-tab-email" style="display:none">
+        <div class="field"><label>Paste email or text content</label><textarea id="ai-email-text" style="min-height:160px;font-size:13px" placeholder="Paste email, schedule, or any text containing dates..."></textarea></div>
+        <button class="btn btn-gold btn-full" onclick="runDirectExtractText(document.getElementById('ai-email-text').value)">&#127775; Extract Key Dates with AI</button>
+      </div>
+
+      <div id="ai-result-area" style="margin-top:16px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- IMPORT REVIEW MODAL -->
+<div class="modal-overlay" id="import-modal" style="display:none" onclick="if(event.target===this)closeImport()">
+  <div class="modal" style="max-width:720px">
+    <div class="modal-header">
+      <div><h3>Review Extracted Dates</h3><p style="font-size:12px;color:var(--text2);margin-top:2px" id="import-count-label"></p></div>
+      <button class="close-btn" onclick="closeImport()">&#10005;</button>
+    </div>
+    <div class="modal-body" style="padding:16px 24px">
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <button class="btn btn-outline btn-sm" onclick="selAll(true)">Select all</button>
+        <button class="btn btn-outline btn-sm" onclick="selAll(false)">Deselect all</button>
+      </div>
+      <div id="import-list" style="max-height:50vh;overflow-y:auto"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeImport()">Cancel</button>
+      <button class="btn btn-gold" onclick="confirmImport()">&#10003; Import Selected</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const USERS={'CFO (Admin)':'finance2025','Finance Member 1':'finance2025','Finance Member 2':'finance2025','Finance Member 3':'finance2025','Finance Member 4':'finance2025'};
+const SUBTYPES={
+  'Property':['Acquisition','Disposition','PSA Execution','Legal Documentation','Construction Commencement','Power Application','Leasing Transaction','Lease Execution','Development Milestone','Settlement','Other Property Related Dates'],
+  'Debt':['Construction Debt Finance','Permanent Debt Finance','Refinancing','Facility Drawdown','Facility Repayment','Interest Payment','Covenant Test','Lender Meeting','Other Debt Related Dates'],
+  'Equity':['Fund Setup','Equity Raise','Secondary Trade','Capital Call','Capital Return','Dividend','Profit Distribution','Investor Reporting','Other Equity Related Dates'],
+  'Reporting':['Financial Reporting Deadline','Management Report','Investor Report','Quarterly Results','Annual Report','IFRS Filing','J-GAAP Filing','ASX Disclosure','Other Reporting Related'],
+  'Accounting & Finance Operations':['Tax Filing Deadline','Internal Audit','External Audit','Board Meeting','Budget Submission','Reforecast','Group Results Announcement','Insurance Renewal','Compliance Deadline','Other Accounting & Finance Operations Related'],
+  'Treasury & Funding':['Funding Request to Investors','Funding Request to Group Treasury','Bank Account Set Up','Bank Account Closure','Funding Request to Lux','Other Treasury & Funding Events']
+};
+const FUNDS=['GJCP','GJDP','GJDCV','GJSP','Corporate','New Fund 1','New Fund 2','New Fund 3','Others'];
+const CAT_COLORS={'Property':'var(--cat1)','Debt':'var(--cat2)','Equity':'var(--cat3)','Reporting':'var(--cat4)','Accounting & Finance Operations':'var(--cat5)','Treasury & Funding':'var(--cat6)'};
+const CAT_IDS={'Property':'re','Debt':'fi','Equity':'eq','Reporting':'rp','Accounting & Finance Operations':'op','Treasury & Funding':'tr'};
+
+let currentUser=null,entries=[],notifications=[],editingId=null;
+let calYear,calMonth,currentView='dashboard',filterCat=null;
+let fileContent=null,pendingImport=[];
+
+// STORAGE — uses localStorage when hosted (works outside Claude.ai sandbox)
+function saveEntries(){try{localStorage.setItem('fkd-entries',JSON.stringify(entries));}catch(e){}}
+function saveNotifs(){try{localStorage.setItem('fkd-notifs',JSON.stringify(notifications));}catch(e){}}
+function loadData(){
+  try{const e=localStorage.getItem('fkd-entries');if(e)entries=JSON.parse(e);}catch(e){entries=[];}
+  try{const n=localStorage.getItem('fkd-notifs');if(n)notifications=JSON.parse(n);}catch(e){notifications=[];}
+}
+
+// API KEY
+function getApiKey(){return localStorage.getItem('fkd-api-key')||'';}
+function saveApiKey(){
+  const k=document.getElementById('api-key-input').value.trim();
+  if(!k){document.getElementById('api-key-status').innerHTML='<span style="color:var(--red)">Please enter a key.</span>';return;}
+  if(!k.startsWith('sk-ant-')){document.getElementById('api-key-status').innerHTML='<span style="color:var(--amber)">Warning: key should start with sk-ant- — please double-check.</span>';}
+  else{document.getElementById('api-key-status').innerHTML='<span style="color:var(--green)">&#10003; API key saved successfully.</span>';}
+  localStorage.setItem('fkd-api-key',k);
+  setTimeout(closeSettings,1200);
+}
+function clearApiKey(){localStorage.removeItem('fkd-api-key');document.getElementById('api-key-input').value='';document.getElementById('api-key-status').innerHTML='<span style="color:var(--text2)">API key cleared.</span>';}
+function openSettings(){
+  document.getElementById('api-key-input').value=getApiKey();
+  document.getElementById('api-key-status').innerHTML='';
+  document.getElementById('settings-modal').style.display='flex';
+}
+function closeSettings(){document.getElementById('settings-modal').style.display='none';}
+
+// AUTH
+function doLogin(){
+  const name=document.getElementById('ln').value,pw=document.getElementById('lpw').value,err=document.getElementById('lerr');
+  if(!name){err.textContent='Please select your name.';return;}
+  if(!pw){err.textContent='Please enter a password.';return;}
+  if(USERS[name]!==pw){err.textContent='Incorrect password. Try "finance2025".';return;}
+  currentUser=name;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('uname').textContent=name;
+  document.getElementById('uavatar').textContent=name.slice(0,2).toUpperCase();
+  const now=new Date();calYear=now.getFullYear();calMonth=now.getMonth();
+  checkReminders();renderView();
+}
+function doLogout(){currentUser=null;document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';document.getElementById('lpw').value='';}
+
+// NAV
+function showView(v,el){currentView=v;filterCat=null;document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));if(el)el.classList.add('active');renderView();}
+function showCat(cat,el){currentView='all';filterCat=cat;document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));if(el)el.classList.add('active');renderView();}
+function renderView(){
+  updateCounts();const c=document.getElementById('main-content');
+  if(currentView==='dashboard')c.innerHTML=renderDashboard();
+  else if(currentView==='all')c.innerHTML=renderAll();
+  else if(currentView==='calendar')c.innerHTML=renderCalendar();
+  else if(currentView==='reminders')c.innerHTML=renderReminders();
+  updateNotifBadge();
+}
+function updateCounts(){
+  document.getElementById('cnt-all').textContent=entries.length;
+  Object.entries(CAT_IDS).forEach(([cat,id])=>{const el=document.getElementById('cnt-'+id);if(el)el.textContent=entries.filter(e=>e.cat===cat).length;});
+}
+function urg(d){if(!d)return'ok';const diff=Math.ceil((new Date(d)-new Date())/864e5);return diff<0?'overdue':diff<=14?'soon':'ok';}
+function urgL(d){if(!d)return'';const diff=Math.ceil((new Date(d)-new Date())/864e5);if(diff<0)return Math.abs(diff)+'d overdue';if(diff===0)return'Today';if(diff===1)return'Tomorrow';if(diff<=14)return'In '+diff+' days';return'';}
+function fmtD(s){if(!s)return'—';return new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+
+function eCard(e){
+  const u=urg(e.date),ul=urgL(e.date),col=CAT_COLORS[e.cat]||'var(--text3)';
+  return`<div class="entry-card" onclick="openDetail('${e.id}')">
+    <div class="entry-card-top">
+      <span class="entry-card-title">${e.title}</span>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        ${e.assigned&&e.assigned.includes(currentUser)?'<span style="font-size:10px;background:rgba(201,168,76,0.15);color:var(--gold);border:0.5px solid rgba(201,168,76,0.2);border-radius:10px;padding:2px 7px">Assigned</span>':''}
+        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();openEditModal('${e.id}')" style="padding:3px 8px">&#9998;</button>
+      </div>
+    </div>
+    <div class="entry-card-meta">
+      <span class="cat-badge" style="background:${col}20;color:${col};border:0.5px solid ${col}40"><span style="width:6px;height:6px;border-radius:50%;background:${col}"></span>${e.cat} &middot; ${e.type}</span>
+      ${e.fund?`<span style="font-size:11px;background:rgba(155,89,182,0.12);color:var(--purple);border:0.5px solid rgba(155,89,182,0.25);border-radius:20px;padding:2px 8px">${e.fund}</span>`:''}
+      <span class="date-tag">&#128197; ${fmtD(e.date)}</span>
+      ${e.juris?`<span class="date-tag">&#128205; ${e.juris}</span>`:''}
+      ${e.amount?`<span class="date-tag">&#128180; ${e.amount}</span>`:''}
+      ${ul?`<span class="urgency-tag urg-${u}">${ul}</span>`:''}
+      <span style="font-size:11px;padding:2px 8px;border-radius:20px;background:${e.status==='Completed'?'rgba(46,204,113,0.1)':e.status==='At Risk'?'rgba(231,76,60,0.1)':'rgba(164,176,190,0.1)'};color:${e.status==='Completed'?'var(--green)':e.status==='At Risk'?'var(--red)':'var(--text2)'}">${e.status||'Upcoming'}</span>
+    </div>
+    ${e.comment?`<div class="entry-card-comment">${e.comment}</div>`:''}
+  </div>`;
+}
+
+function renderDashboard(){
+  const now=new Date();
+  const sorted=[...entries].filter(e=>e.date).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const overdue=sorted.filter(e=>urg(e.date)==='overdue'&&e.status!=='Completed');
+  const soon=sorted.filter(e=>urg(e.date)==='soon'&&e.status!=='Completed');
+  const thisM=sorted.filter(e=>{const d=new Date(e.date);return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();});
+  const mine=entries.filter(e=>e.assigned&&e.assigned.includes(currentUser));
+  const apiSet=!!getApiKey();
+  return`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+    <div><h2>Dashboard</h2><p style="color:var(--text2);font-size:13px;margin-top:2px">${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" onclick="openAIModal()">&#127775; AI Extract</button><button class="btn btn-gold btn-sm" onclick="openAddModal()">+ Add Event</button></div>
+  </div>
+  ${!apiSet?`<div class="api-key-banner"><span class="key-status-dot key-missing"></span><p>&#9888; <strong>AI Extraction not yet configured.</strong> Click <strong>Settings</strong> in the top bar to add your Anthropic API key and enable automatic date extraction from files and emails.</p><button class="btn btn-gold btn-sm" onclick="openSettings()">Set up now</button></div>`:''}
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total Events</div><div class="stat-num">${entries.length}</div></div>
+    <div class="stat-card"><div class="stat-label" style="color:var(--red)">Overdue</div><div class="stat-num" style="color:var(--red)">${overdue.length}</div></div>
+    <div class="stat-card"><div class="stat-label" style="color:var(--amber)">Due Soon (14d)</div><div class="stat-num" style="color:var(--amber)">${soon.length}</div></div>
+    <div class="stat-card"><div class="stat-label">This Month</div><div class="stat-num">${thisM.length}</div></div>
+    <div class="stat-card"><div class="stat-label">Assigned to Me</div><div class="stat-num" style="color:var(--gold)">${mine.length}</div></div>
+  </div>
+  ${overdue.length?`<div style="margin-bottom:12px"><h3 style="color:var(--red)">&#9888; Overdue</h3></div><div class="upcoming-list" style="margin-bottom:24px">${overdue.map(e=>eCard(e)).join('')}</div>`:''}
+  ${soon.length?`<div style="margin-bottom:12px"><h3 style="color:var(--amber)">&#9201; Due Within 14 Days</h3></div><div class="upcoming-list" style="margin-bottom:24px">${soon.map(e=>eCard(e)).join('')}</div>`:''}
+  <div style="margin-bottom:12px"><h3>All Upcoming</h3></div>
+  <div class="upcoming-list">${sorted.filter(e=>urg(e.date)==='ok').slice(0,10).map(e=>eCard(e)).join('')||'<p style="color:var(--text3);font-size:13px;padding:20px 0">No upcoming events. <span style="color:var(--gold);cursor:pointer" onclick="openAddModal()">Add one &#8594;</span></p>'}</div>`;
+}
+
+function renderAll(){
+  return`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+    <h2>${filterCat||'All Events'}</h2>
+    <div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" onclick="openAIModal()">&#127775; AI Extract</button><button class="btn btn-gold btn-sm" onclick="openAddModal()">+ Add Event</button></div>
+  </div>
+  <div class="filter-bar">
+    <input type="text" id="search-in" placeholder="Search..." style="flex:1;min-width:100px" oninput="applyF()">
+    ${!filterCat?`<select id="cat-f" onchange="applyF()"><option value="">All Categories</option><option>Property</option><option>Debt</option><option>Equity</option><option>Reporting</option><option>Accounting & Finance Operations</option><option>Treasury & Funding</option></select>`:''}
+    <select id="fund-f" onchange="applyF()"><option value="">All Funds</option>${FUNDS.map(f=>`<option>${f}</option>`).join('')}</select>
+    <select id="status-f" onchange="applyF()"><option value="">All Statuses</option><option>Upcoming</option><option>In Progress</option><option>Completed</option><option>At Risk</option></select>
+    <select id="sort-f" onchange="applyF()"><option value="date-asc">Date &#8593;</option><option value="date-desc">Date &#8595;</option><option value="cat">Category</option></select>
+  </div>
+  <div id="events-list">${renderList(filterCat,'','','','date-asc')}</div>`;
+}
+function applyF(){
+  const s=(document.getElementById('search-in')||{}).value||'';
+  const cf=filterCat||((document.getElementById('cat-f')||{}).value||'');
+  const ff=(document.getElementById('fund-f')||{}).value||'';
+  const sf=(document.getElementById('status-f')||{}).value||'';
+  const so=(document.getElementById('sort-f')||{}).value||'date-asc';
+  document.getElementById('events-list').innerHTML=renderList(cf,ff,s,sf,so);
+}
+function renderList(cat,fund,search,status,sort){
+  let list=[...entries];
+  if(cat)list=list.filter(e=>e.cat===cat);
+  if(fund)list=list.filter(e=>e.fund===fund);
+  if(search)list=list.filter(e=>(e.title+e.comment+e.party+e.type).toLowerCase().includes(search.toLowerCase()));
+  if(status)list=list.filter(e=>(e.status||'Upcoming')===status);
+  if(sort==='date-asc')list.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  else if(sort==='date-desc')list.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  else list.sort((a,b)=>a.cat.localeCompare(b.cat));
+  if(!list.length)return'<p style="color:var(--text3);font-size:13px;padding:32px 0;text-align:center">No events found.</p>';
+  return'<div class="upcoming-list">'+list.map(e=>eCard(e)).join('')+'</div>';
+}
+
+function renderCalendar(){
+  const mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const fd=new Date(calYear,calMonth,1).getDay(),dim=new Date(calYear,calMonth+1,0).getDate(),today=new Date();
+  let days='';
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d=>{days+=`<div class="cal-day-header">${d}</div>`;});
+  const prev=new Date(calYear,calMonth,0).getDate();
+  for(let i=fd-1;i>=0;i--)days+=`<div class="cal-day other-month"><div class="cal-day-num">${prev-i}</div></div>`;
+  for(let d=1;d<=dim;d++){
+    const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isT=d===today.getDate()&&calMonth===today.getMonth()&&calYear===today.getFullYear();
+    const de=entries.filter(e=>e.date===ds);
+    let ev=de.slice(0,3).map(e=>{const col=CAT_COLORS[e.cat]||'#888';return`<div class="cal-event" style="background:${col}25;color:${col}">${e.title}</div>`;}).join('');
+    if(de.length>3)ev+=`<div style="font-size:9px;color:var(--text3)">+${de.length-3}</div>`;
+    days+=`<div class="cal-day${isT?' today':''}" onclick="calClick('${ds}')"><div class="cal-day-num" style="${isT?'color:var(--gold);font-weight:500':''}">${d}</div>${ev}</div>`;
+  }
+  const rem=(fd+dim)%7===0?0:7-((fd+dim)%7);
+  for(let i=1;i<=rem;i++)days+=`<div class="cal-day other-month"><div class="cal-day-num">${i}</div></div>`;
+  return`<div style="display:flex;align-items:center;gap:16px;margin-bottom:16px"><button class="btn btn-outline btn-sm" onclick="calNav(-1)">&#8249;</button><h3 style="flex:1;text-align:center">${mn[calMonth]} ${calYear}</h3><button class="btn btn-outline btn-sm" onclick="calNav(1)">&#8250;</button><button class="btn btn-gold btn-sm" style="margin-left:8px" onclick="openAddModal()">+ Add</button></div><div class="cal-grid">${days}</div>`;
+}
+function calNav(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderView();}
+function calClick(ds){const de=entries.filter(e=>e.date===ds);if(de.length===1)openDetail(de[0].id);else{openAddModal();setTimeout(()=>{document.getElementById('f-date').value=ds;},50);}}
+
+function renderReminders(){
+  const wr=entries.filter(e=>e.reminder).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  return`<h2 style="margin-bottom:20px">Reminders</h2>${wr.length?'<div class="upcoming-list">'+wr.map(e=>{const dl=e.date?Math.ceil((new Date(e.date)-new Date())/864e5):null;return`<div class="entry-card"><div class="entry-card-top"><span class="entry-card-title">${e.title}</span><span style="font-size:11px;color:var(--text3)">Remind ${e.reminder}d before</span></div><div class="entry-card-meta"><span class="date-tag">&#128197; ${fmtD(e.date)}</span>${dl!==null?`<span class="urgency-tag urg-${dl<0?'overdue':dl<=parseInt(e.reminder)?'soon':'ok'}">${dl<0?Math.abs(dl)+'d overdue':dl===0?'Today':dl+'d left'}</span>`:''}</div></div>`;}).join('')+'</div>':'<p style="color:var(--text3);font-size:13px;padding:32px 0;text-align:center">No reminders set.</p>'}`;
+}
+
+function checkReminders(){
+  const now=new Date();
+  entries.forEach(e=>{
+    if(!e.reminder||!e.date)return;
+    const dl=Math.ceil((new Date(e.date)-now)/864e5);
+    if(dl>=0&&dl<=parseInt(e.reminder)){
+      const nid='rem-'+e.id;
+      if(!notifications.find(n=>n.id===nid))notifications.unshift({id:nid,text:`Reminder: "${e.title}" is ${dl===0?'today':dl===1?'tomorrow':'in '+dl+' days'}`,time:new Date().toISOString(),read:false});
+    }
+  });
+  saveNotifs();updateNotifBadge();
+}
+function updateNotifBadge(){const u=notifications.filter(n=>!n.read).length;const b=document.getElementById('notif-badge');if(b)b.style.display=u>0?'block':'none';}
+function toggleNotif(){const p=document.getElementById('notif-panel');if(p.style.display==='none'){renderNotifPanel();p.style.display='block';}else p.style.display='none';}
+function renderNotifPanel(){
+  const list=document.getElementById('notif-list');
+  if(!notifications.length){list.innerHTML='<div style="padding:32px 20px;text-align:center;color:var(--text3);font-size:13px">No notifications</div>';return;}
+  list.innerHTML=notifications.slice(0,20).map(n=>`<div class="notif-item ${n.read?'':'notif-unread'}"><span style="font-size:18px;color:var(--gold);flex-shrink:0">&#128276;</span><div style="flex:1"><p style="font-size:13px;line-height:1.4">${n.text}</p><span style="font-size:11px;color:var(--text3)">${new Date(n.time).toLocaleDateString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div></div>`).join('');
+  notifications.forEach(n=>n.read=true);saveNotifs();updateNotifBadge();
+}
+function markAllRead(){notifications.forEach(n=>n.read=true);saveNotifs();updateNotifBadge();document.getElementById('notif-panel').style.display='none';}
+
+// DIRECT AI EXTRACTION (works when hosted with API key)
+async function runDirectExtract(){
+  const text=fileContent||'';
+  if(!text){alert('File content not ready. Please wait or use the paste box below.');return;}
+  await callClaudeExtract(text);
+}
+async function runDirectExtractText(text){
+  text=text.trim();
+  if(!text){alert('Please paste some text first.');return;}
+  await callClaudeExtract(text);
+}
+
+async function callClaudeExtract(text){
+  const apiKey=getApiKey();
+  if(!apiKey){
+    document.getElementById('ai-result-area').innerHTML=`<div style="padding:14px;background:rgba(231,76,60,0.08);border:0.5px solid rgba(231,76,60,0.3);border-radius:var(--r);color:var(--red);font-size:13px">&#9888; No API key configured. Please click <strong>Settings</strong> in the top bar to add your Anthropic API key.</div>`;
+    return;
+  }
+  const ra=document.getElementById('ai-result-area');
+  ra.innerHTML=`<div style="display:flex;align-items:center;gap:10px;color:var(--text2);padding:16px 0"><span class="spinner"></span> Analysing with Claude AI...</div>`;
+  const cats=Object.keys(SUBTYPES).join(', ');
+  const yr=new Date().getFullYear();
+  const prompt=`You are a finance assistant for Goodman Japan. Extract ALL key dates from the text below.
+Return ONLY a valid JSON array. No markdown, no explanation. Each object must have:
+- title (string), date (YYYY-MM-DD, use ${yr} if year not specified), cat (one of: ${cats}), type (event type within category), party (counterparty or ""), amount (financial amount or ""), fund (one of: ${FUNDS.join(', ')}, or ""), comment (1-2 sentence context)
+
+Text:
+${text.slice(0,6000)}`;
+
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,messages:[{role:'user',content:prompt}]})
+    });
+    if(!resp.ok){
+      const e=await resp.text();
+      throw new Error('API error '+resp.status+': '+e.slice(0,200));
+    }
+    const data=await resp.json();
+    const raw=data.content&&data.content[0]&&data.content[0].text;
+    if(!raw)throw new Error('Empty response');
+    const items=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    if(!items||!items.length){ra.innerHTML='<p style="color:var(--text2);padding:16px 0">No key dates found in this content.</p>';return;}
+    closeAI();
+    showImportReview(items);
+  }catch(err){
+    ra.innerHTML=`<div style="padding:14px;background:rgba(231,76,60,0.08);border:0.5px solid rgba(231,76,60,0.3);border-radius:var(--r);color:var(--red);font-size:13px">&#9888; ${err.message}</div>`;
+  }
+}
+
+// PASTE FALLBACK
+function parseAndImport(){
+  const raw=document.getElementById('paste-response').value.trim();
+  const errEl=document.getElementById('paste-err');errEl.style.display='none';
+  if(!raw){errEl.textContent='Please paste Claude\'s response first.';errEl.style.display='block';return;}
+  let jsonStr=null;
+  const m=raw.match(/<<<IMPORT_DATA>>>([\s\S]*?)<<<END_IMPORT_DATA>>>/);
+  if(m)jsonStr=m[1].trim();
+  else{const a=raw.match(/\[[\s\S]*\]/);if(a)jsonStr=a[0];}
+  if(!jsonStr){errEl.textContent='Could not find JSON data. Make sure you copied the full response.';errEl.style.display='block';return;}
+  let items;
+  try{items=JSON.parse(jsonStr);}catch(e){errEl.textContent='Parse error: '+e.message;errEl.style.display='block';return;}
+  if(!Array.isArray(items)||!items.length){errEl.textContent='No events found in the JSON.';errEl.style.display='block';return;}
+  closeAI();showImportReview(items);
+}
+
+function showImportReview(items){
+  pendingImport=items;
+  document.getElementById('import-count-label').textContent=items.length+' date'+(items.length!==1?'s':'')+' found — select which to import';
+  const list=document.getElementById('import-list');
+  list.innerHTML=items.map((item,i)=>{
+    const col=CAT_COLORS[item.cat]||'var(--text3)';
+    return`<div class="import-item"><input type="checkbox" class="import-check" id="imp-${i}" checked><div class="import-info" style="flex:1"><strong>${item.title||'Untitled'}</strong><span><span style="color:${col}">${item.cat||''}</span>${item.type?' &middot; '+item.type:''}${item.date?' &middot; '+fmtD(item.date):''}${item.party?' &middot; '+item.party:''}${item.amount?' &middot; '+item.amount:''}${item.fund?' &middot; <span style="color:var(--purple)">'+item.fund+'</span>':''}</span>${item.comment?`<span style="display:block;font-size:11px;color:var(--text3);margin-top:2px">${item.comment}</span>`:''}</div></div>`;
+  }).join('');
+  document.getElementById('import-modal').style.display='flex';
+}
+function selAll(v){document.querySelectorAll('.import-check').forEach(cb=>cb.checked=v);}
+function confirmImport(){
+  const selected=pendingImport.filter((_,i)=>{const cb=document.getElementById('imp-'+i);return cb&&cb.checked;});
+  let added=0;
+  selected.forEach(item=>{
+    if(!item.title)return;
+    entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),cat:item.cat||'Reporting',type:item.type||'',fund:item.fund||'',title:item.title,date:item.date||'',date2:'',juris:'Japan',party:item.party||'',amount:item.amount||'',status:'Upcoming',comment:item.comment||'',reminder:'',assigned:[],createdBy:currentUser,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+    added++;
+  });
+  saveEntries();checkReminders();renderView();closeImport();
+  showToast(added+' event'+(added!==1?'s':'')+' imported successfully');
+}
+function closeImport(){document.getElementById('import-modal').style.display='none';pendingImport=[];}
+
+function showToast(msg){
+  const t=document.createElement('div');
+  t.style.cssText='position:fixed;bottom:24px;right:24px;background:var(--gold);color:var(--navy);padding:12px 20px;border-radius:var(--r);font-size:13px;font-weight:500;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.4)';
+  t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3500);
+}
+
+// FILE HANDLING
+function dragOver(e){e.preventDefault();document.getElementById('drop-zone').classList.add('drag-over');}
+function dragLeave(){document.getElementById('drop-zone').classList.remove('drag-over');}
+function dropFile(e){e.preventDefault();dragLeave();const f=e.dataTransfer.files[0];if(f)processFile(f);}
+function fileSelected(e){const f=e.target.files[0];if(f)processFile(f);}
+function setProgress(pct,label){
+  document.getElementById('prog-wrap').style.display='block';
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=label;
+}
+function processFile(file){
+  fileContent=null;
+  const ext=file.name.split('.').pop().toLowerCase();
+  const status=document.getElementById('file-status');
+  const preview=document.getElementById('file-preview');
+  const btn=document.getElementById('extract-direct-btn');
+  btn.style.display='none';
+  preview.innerHTML=`<div class="file-pill">&#128196; ${file.name} (${(file.size/1024).toFixed(1)} KB)</div>`;
+  status.style.color='var(--text2)';status.textContent='Reading...';setProgress(10,'Reading...');
+  if(['csv','txt'].includes(ext)){
+    const r=new FileReader();
+    r.onload=e=>{fileContent=e.target.result;status.style.color='var(--green)';status.textContent=`&#10003; Ready (${fileContent.length.toLocaleString()} chars)`;setProgress(100,'');btn.style.display='flex';};
+    r.onerror=()=>{status.style.color='var(--red)';status.textContent='Read error. Paste content in the box below.';};
+    r.readAsText(file);
+  } else if(['xlsx','xls'].includes(ext)){
+    const r=new FileReader();
+    r.onload=e=>{
+      try{
+        setProgress(50,'Parsing Excel...');
+        if(typeof XLSX==='undefined'){status.style.color='var(--amber)';status.textContent='Excel library loading... please wait a moment and try again.';return;}
+        const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+        let txt='';wb.SheetNames.forEach(sn=>{txt+='\n--- Sheet: '+sn+' ---\n'+XLSX.utils.sheet_to_csv(wb.Sheets[sn]);});
+        fileContent=txt;status.style.color='var(--green)';status.textContent=`&#10003; Excel ready (${wb.SheetNames.length} sheet(s))`;setProgress(100,'');btn.style.display='flex';
+      }catch(err){status.style.color='var(--red)';status.textContent='Parse error. Paste content below.';}
+    };
+    r.readAsArrayBuffer(file);
+  } else if(ext==='pdf'){
+    status.textContent='Extracting PDF text...';setProgress(15,'Loading PDF...');
+    const r=new FileReader();
+    r.onload=async e=>{
+      try{
+        if(typeof pdfjsLib==='undefined'){status.style.color='var(--amber)';status.textContent='PDF library loading... please wait a moment and try again.';return;}
+        const pdf=await pdfjsLib.getDocument({data:new Uint8Array(e.target.result)}).promise;
+        let allText='';
+        for(let i=1;i<=pdf.numPages;i++){
+          const page=await pdf.getPage(i);
+          const tc=await page.getTextContent();
+          allText+=tc.items.map(it=>it.str).join(' ')+'\n';
+          setProgress(15+Math.floor(i/pdf.numPages*80),'Page '+i+'/'+pdf.numPages);
+        }
+        allText=allText.trim();
+        if(allText.length<80){status.style.color='var(--amber)';status.textContent='PDF has little text (possibly scanned). Paste text in the box below.';}
+        else{fileContent=allText;status.style.color='var(--green)';status.textContent=`&#10003; PDF ready — ${pdf.numPages} page(s), ${allText.length.toLocaleString()} chars`;setProgress(100,'');btn.style.display='flex';}
+      }catch(err){status.style.color='var(--red)';status.textContent='PDF error: '+err.message+'. Paste text below.';}
+    };
+    r.readAsArrayBuffer(file);
+  } else {
+    status.style.color='var(--amber)';status.textContent='Unsupported format — paste content below.';
+  }
+}
+
+function updateSubtypes(){
+  const cat=document.getElementById('f-cat').value;
+  document.getElementById('f-type').innerHTML=(SUBTYPES[cat]||[]).map(s=>`<option>${s}</option>`).join('');
+}
+function openAddModal(pre){
+  editingId=null;document.getElementById('modal-title').textContent='Add Key Date';
+  document.getElementById('f-cat').value='Property';updateSubtypes();
+  ['f-title','f-party','f-amount','f-comment'].forEach(id=>document.getElementById(id).value='');
+  ['f-date','f-date2'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-juris').value='Japan';document.getElementById('f-status').value='Upcoming';
+  document.getElementById('f-reminder').value='';document.getElementById('f-fund').value='';
+  Array.from(document.getElementById('f-assign').options).forEach(o=>o.selected=false);
+  if(pre){
+    if(pre.cat){document.getElementById('f-cat').value=pre.cat;updateSubtypes();}
+    if(pre.type)document.getElementById('f-type').value=pre.type;
+    ['title','date','comment','party','amount','fund'].forEach(k=>{if(pre[k])document.getElementById('f-'+k).value=pre[k];});
+  }
+  document.getElementById('entry-modal').style.display='flex';
+}
+function openEditModal(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  editingId=id;document.getElementById('modal-title').textContent='Edit Key Date';
+  document.getElementById('f-cat').value=e.cat;updateSubtypes();
+  ['type','title','date','date2','juris','party','amount','status','comment','reminder','fund'].forEach(k=>{const el=document.getElementById('f-'+k);if(el)el.value=e[k]||'';});
+  Array.from(document.getElementById('f-assign').options).forEach(o=>{o.selected=e.assigned&&e.assigned.includes(o.value);});
+  document.getElementById('entry-modal').style.display='flex';
+}
+function closeModal(){document.getElementById('entry-modal').style.display='none';}
+function saveEntry(){
+  const title=document.getElementById('f-title').value.trim();if(!title){alert('Please enter a title.');return;}
+  const date=document.getElementById('f-date').value;if(!date){alert('Please select a key date.');return;}
+  const assigned=Array.from(document.getElementById('f-assign').selectedOptions).map(o=>o.value);
+  const entry={id:editingId||Date.now().toString(),cat:document.getElementById('f-cat').value,type:document.getElementById('f-type').value,fund:document.getElementById('f-fund').value,title,date,date2:document.getElementById('f-date2').value,juris:document.getElementById('f-juris').value,party:document.getElementById('f-party').value,amount:document.getElementById('f-amount').value,status:document.getElementById('f-status').value,comment:document.getElementById('f-comment').value,reminder:document.getElementById('f-reminder').value,assigned,createdBy:currentUser,createdAt:editingId?(entries.find(e=>e.id===editingId)||{}).createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  if(editingId){const idx=entries.findIndex(e=>e.id===editingId);if(idx>=0)entries[idx]=entry;}else entries.push(entry);
+  saveEntries();closeModal();checkReminders();renderView();
+}
+function openDetail(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  const col=CAT_COLORS[e.cat]||'var(--text3)';
+  document.getElementById('detail-modal-inner').innerHTML=`<div class="modal-header"><div><span class="cat-badge" style="background:${col}20;color:${col};border:0.5px solid ${col}40;margin-bottom:8px;display:inline-flex"><span style="width:6px;height:6px;border-radius:50%;background:${col}"></span>${e.cat} &middot; ${e.type}</span><h3>${e.title}</h3></div><button class="close-btn" onclick="closeDetail()">&#10005;</button></div><div class="modal-body"><div class="form-row" style="margin-bottom:16px"><div class="detail-field"><label>Key Date</label><p>${fmtD(e.date)}</p></div>${e.date2?`<div class="detail-field"><label>End Date</label><p>${fmtD(e.date2)}</p></div>`:''}<div class="detail-field"><label>Status</label><p>${e.status||'Upcoming'}</p></div>${e.fund?`<div class="detail-field"><label>Fund / Corporate</label><p style="color:var(--purple)">${e.fund}</p></div>`:''}</div><div class="form-row" style="margin-bottom:16px">${e.juris?`<div class="detail-field"><label>Jurisdiction</label><p>${e.juris}</p></div>`:''}${e.party?`<div class="detail-field"><label>Counterparty</label><p>${e.party}</p></div>`:''}${e.amount?`<div class="detail-field"><label>Amount</label><p>${e.amount}</p></div>`:''}</div>${e.comment?`<div class="detail-field"><label>Commentary</label><p style="white-space:pre-wrap">${e.comment}</p></div><hr style="border:none;border-top:0.5px solid var(--border);margin:16px 0">`:''}${e.assigned&&e.assigned.length?`<div class="detail-field"><label>Assigned To</label><div style="display:flex;flex-wrap:wrap;gap:6px">${e.assigned.map(a=>`<span style="font-size:12px;background:rgba(201,168,76,0.1);color:var(--gold);border:0.5px solid rgba(201,168,76,0.2);border-radius:20px;padding:3px 10px">${a}</span>`).join('')}</div></div>`:''}<hr style="border:none;border-top:0.5px solid var(--border);margin:16px 0"><p style="font-size:11px;color:var(--text3)">Added by ${e.createdBy||'&#8212;'} &middot; ${e.createdAt?new Date(e.createdAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''}</p></div><div class="modal-footer"><button class="btn btn-danger btn-sm" onclick="deleteEntry('${e.id}')">&#128465; Delete</button><button class="btn btn-outline" onclick="closeDetail()">Close</button><button class="btn btn-gold" onclick="closeDetail();openEditModal('${e.id}')">&#9998; Edit</button></div>`;
+  document.getElementById('detail-modal').style.display='flex';
+}
+function closeDetail(){document.getElementById('detail-modal').style.display='none';}
+function deleteEntry(id){if(!confirm('Delete this event?'))return;entries=entries.filter(e=>e.id!==id);saveEntries();closeDetail();renderView();}
+
+function openAIModal(){
+  fileContent=null;
+  document.getElementById('file-status').textContent='';document.getElementById('file-preview').innerHTML='';
+  document.getElementById('prog-wrap').style.display='none';document.getElementById('extract-direct-btn').style.display='none';
+  document.getElementById('ai-fallback').value='';document.getElementById('file-input').value='';
+  const pr=document.getElementById('paste-response');if(pr)pr.value='';
+  const pe=document.getElementById('paste-err');if(pe)pe.style.display='none';
+  document.getElementById('ai-result-area').innerHTML='';
+  const noKey=document.getElementById('ai-no-key-warning');
+  if(noKey)noKey.style.display=getApiKey()?'none':'block';
+  document.getElementById('ai-modal').style.display='flex';
+}
+function closeAI(){document.getElementById('ai-modal').style.display='none';}
+function switchAITab(tab,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  ['file','paste','email'].forEach(t=>{const d=document.getElementById('ai-tab-'+t);if(d)d.style.display=t===tab?'block':'none';});
+  document.getElementById('ai-result-area').innerHTML='';
+}
+
+document.addEventListener('click',e=>{
+  const p=document.getElementById('notif-panel'),b=document.querySelector('.notif-btn');
+  if(p&&p.style.display!=='none'&&!p.contains(e.target)&&b&&!b.contains(e.target))p.style.display='none';
+});
+
+function init(){
+  loadData();
+  if(!entries.length){
+    const now=new Date();const fd=d=>{const x=new Date(now);x.setDate(x.getDate()+d);return x.toISOString().slice(0,10);};
+    entries=[
+      {id:'s1',cat:'Property',type:'PSA Execution',fund:'GJCP',title:'Osaka Logistics Park — PSA Signing',date:fd(5),juris:'Japan',party:'Sumitomo Realty',amount:'¥8.2bn',status:'Upcoming',comment:'Final PSA to be executed. Legal review complete.',reminder:'3',assigned:['CFO (Admin)'],createdBy:'CFO (Admin)',createdAt:now.toISOString()},
+      {id:'s2',cat:'Debt',type:'Construction Debt Finance',fund:'GJCP',title:'Osaka Logistics — Construction Facility Drawdown',date:fd(12),juris:'Japan',party:'MUFG Bank',amount:'¥5.5bn',status:'In Progress',comment:'First drawdown under ¥5.5bn construction facility.',reminder:'7',assigned:['CFO (Admin)','Finance Member 1'],createdBy:'CFO (Admin)',createdAt:now.toISOString()},
+      {id:'s3',cat:'Reporting',type:'Financial Reporting Deadline',fund:'Corporate',title:'FY H1 Financial Statements — Group Submission',date:fd(18),juris:'Australia',party:'Group Finance (Sydney)',amount:'',status:'Upcoming',comment:'IFRS-compliant H1 financials due to ASX-listed parent.',reminder:'14',assigned:['CFO (Admin)','Finance Member 2'],createdBy:'CFO (Admin)',createdAt:now.toISOString()},
+      {id:'s4',cat:'Accounting & Finance Operations',type:'Board Meeting',fund:'Corporate',title:'Board of Directors Meeting — Q2 Review',date:fd(22),juris:'Japan',party:'',amount:'',status:'Upcoming',comment:'Quarterly BoD meeting. Finance presentation includes budget vs actual.',reminder:'7',assigned:['CFO (Admin)'],createdBy:'CFO (Admin)',createdAt:now.toISOString()},
+      {id:'s5',cat:'Equity',type:'Capital Call',fund:'GJDP',title:'GJDP Fund II — Capital Call Notice',date:fd(-3),juris:'Japan',party:'',amount:'¥2.1bn',status:'In Progress',comment:'Capital call for Osaka development.',reminder:'',assigned:['Finance Member 1'],createdBy:'Finance Member 1',createdAt:now.toISOString()},
+      {id:'s6',cat:'Treasury & Funding',type:'Funding Request to Group Treasury',fund:'GJDCV',title:'GJDCV — Funding Request to Group Treasury',date:fd(8),juris:'Australia',party:'Group Treasury (Sydney)',amount:'A$12m',status:'Upcoming',comment:'Intercompany funding request for DC development capex.',reminder:'3',assigned:['Finance Member 2'],createdBy:'CFO (Admin)',createdAt:now.toISOString()},
+    ];
+    saveEntries();
+  }
+  checkReminders();
+}
+init();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>if(typeof pdfjsLib!=='undefined'){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}</script>
+</body>
+</html>
